@@ -10,7 +10,8 @@
     "SmithingTableIronEquipmentMixin",
     "LogGravityMixin",
     "TridentRiptideMixin",
-    "SwordBlockingMixin"
+    "SwordBlockingMixin",
+    "client.BlockPlaceParticlesMixin"
   ],
   "injectors": {
     "defaultRequire": 1

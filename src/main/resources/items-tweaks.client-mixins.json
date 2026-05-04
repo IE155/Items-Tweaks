@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "io.qzz.iie.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockPlaceParticlesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
