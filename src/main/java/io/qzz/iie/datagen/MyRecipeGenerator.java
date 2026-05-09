@@ -19,7 +19,7 @@ public class MyRecipeGenerator extends FabricRecipeProvider {
             @Override
             public void generate() {
                 // 本类现在只是一个占位符，实际配方由独立的生成器类处理
-                // 具体配方在 EnderEyeRecipeGenerator, LeafLitterPickaxeRecipeGenerator, LeafLitterToPlanksRecipeGenerator 中定义
+                // 具体配方在 EnderEyeRecipeGenerator, WildFlowersBirchPlanksCraftGen, LeafLitterToPlanksRecipeGenerator 中定义
             }
         };
     }

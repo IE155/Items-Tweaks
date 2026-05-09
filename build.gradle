@@ -10,6 +10,7 @@ base {
 	archivesName = project.archives_base_name
 }
 
+
 repositories {
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
@@ -25,14 +26,9 @@ fabricApi {
 }
 
 loom {
-	// 微‌软登录配置：
-	// 1. 每次运行 runclient 自动弹出微软登录网页
-	// 2. 凭据保存在 .gradle 缓存中，不会提交到项目
-	// 3. 项目文件不包含任何令牌信息
 	runs {
 		client {
-			// 使用微软正版登录（false = 启用登录）
-			property("fabric-api.auth.microsoft.skip", "false")
+			programArgs "--uuid", "00000000-0000-0000-0000-000000000000", "--username", "PlayerIE"
 		}
 	}
 }

@@ -1,12 +1,16 @@
 package io.qzz.iie;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,6 +29,7 @@ import io.qzz.iie.events.FireballThrowEvent;
 import io.qzz.iie.events.FireChargeBlockPlaceEvent;
 import io.qzz.iie.events.RiptideAnywhere;
 import io.qzz.iie.events.SwordBlocking;
+import io.qzz.iie.datagen.HardSnowBallRecipeGenerator;
 
 public class ItemsTweaks implements ModInitializer {
 	public static final String MOD_ID = "items-tweaks";
@@ -36,18 +41,38 @@ public class ItemsTweaks implements ModInitializer {
 	public static final RegistryKey<Block> LIGHT_TORCH_BLOCK_KEY = RegistryKey.of(
 			RegistryKeys.BLOCK, Identifier.of(MOD_ID, "light_torch"));
 
+	// 自定义物品组（声明为静态字段）
+	public static ItemGroup ITEMS_TWEAKS_TAB;
+
 // 实例变量
 	public static Item LEAF_LITTER_PICKAXE;
 	public static Item LEAF_LITTER_SWORD;
 	public static Item LEAF_LITTER_AXE;
 	public static Item LIGHT_TORCH;
 	public static Item HARD_SNOW_BALL;
-	
+
 	@Override
 	public void onInitialize() {
 		// 注册物品
 		registerItems();
-		
+
+		// 注册物品组（必须在物品注册之后）
+		ITEMS_TWEAKS_TAB = Registry.register(
+				Registries.ITEM_GROUP,
+				Identifier.of(MOD_ID, "items_tweaks_tab"),
+				FabricItemGroup.builder()
+						.displayName(Text.literal("Items Tweaks"))
+						.icon(() -> new ItemStack(LEAF_LITTER_PICKAXE))
+						.entries((displayContext, entries) -> {
+							entries.add(LEAF_LITTER_PICKAXE);
+							entries.add(LEAF_LITTER_SWORD);
+							entries.add(LEAF_LITTER_AXE);
+							entries.add(LIGHT_TORCH);
+							entries.add(HARD_SNOW_BALL);
+						})
+						.build()
+		);
+
 		// 注册事件
 		WaterObsidian.registerEvents();
 		NoCdEat.registerEvents();
@@ -60,7 +85,9 @@ public class ItemsTweaks implements ModInitializer {
 		RiptideAnywhere.registerEvents();
 		SwordBlocking.registerEvents();
 
-		
+		// 注册数据生成器
+		// 注意：实际的数据生成器注册通常在 fabric.mod.json 中配置，而不是在这里直接调用
+
 		LOGGER.info("Items Tweaks 加载成功");
 	}
 	

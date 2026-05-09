@@ -5,12 +5,14 @@ import io.qzz.iie.datagen.DiamondEquipmentForgingGen;
 import io.qzz.iie.datagen.DiamondRecipeGen;
 import io.qzz.iie.datagen.EnderEyeRecipeGenerator;
 import io.qzz.iie.datagen.LeafLitterAxeRecipeGenerator;
+import io.qzz.iie.datagen.LeafLitterFlowerRecipeGenerator;
 import io.qzz.iie.datagen.LeafLitterPickaxeRecipeGenerator;
 import io.qzz.iie.datagen.LeafLitterSwordRecipeGenerator;
 import io.qzz.iie.datagen.LeafLitterToPlanksRecipeGenerator;
 import io.qzz.iie.datagen.MyRecipeGenerator;
 import io.qzz.iie.datagen.ObsidianRecipeGen;
 import io.qzz.iie.datagen.WoolToThreadRecipeGen;
+import io.qzz.iie.datagen.HardSnowBallRecipeGenerator;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 
@@ -26,11 +28,13 @@ public class ItemsTweaksDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(LeafLitterSwordRecipeGenerator::new);
 		pack.addProvider(LeafLitterAxeRecipeGenerator::new);
 		pack.addProvider(LeafLitterToPlanksRecipeGenerator::new);
+		pack.addProvider(LeafLitterFlowerRecipeGenerator::new);
 		pack.addProvider(ObsidianRecipeGen::new);
 		pack.addProvider(DiamondRecipeGen::new);
 		pack.addProvider(DiamondEquipmentForgingGen::new);
 		pack.addProvider(WoolToThreadRecipeGen::new);
 		pack.addProvider(BreezeRodSmeltingGen::new);
+		pack.addProvider(HardSnowBallRecipeGenerator::new);
 		// 保留原有的占位提供者
 		pack.addProvider(MyRecipeGenerator::new);
 	}
