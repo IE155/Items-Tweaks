@@ -11,6 +11,10 @@
     "LogGravityMixin",
     "TridentRiptideMixin",
     "SwordBlockingMixin",
+    "ScreenHandlerInvoker",
+    "ForgingScreenHandlerAccessor",
+    "AnvilPreciseHarvestingMixin",
+    "SpawnerNoExperienceMixin",
     "client.BlockPlaceParticlesMixin"
   ],
   "injectors": {

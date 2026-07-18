@@ -3,8 +3,9 @@
   "item.items-tweaks.leaf_litter_sword": "枯叶剑",
   "item.items-tweaks.leaf_litter_axe": "枯叶斧",
   "item.items-tweaks.light_torch": "更亮的火把",
-  "item.items-tweaks.hard_snow_ball": "硬雪球",
   "item.items-tweaks.ghast_fireball": "恶魂火球",
+  "item.items-tweaks.precise_harvesting_2_book": "精准采集 II",
+  "item.items-tweaks.precise_harvesting_3_book": "精准采集 III",
   "key.items-tweaks.open_hack_vision": "打开黑客视觉",
   "key.categories.items-tweaks.hack_vision": "Items Tweaks"
 }

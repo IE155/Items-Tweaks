@@ -12,7 +12,7 @@ import io.qzz.iie.datagen.LeafLitterToPlanksRecipeGenerator;
 import io.qzz.iie.datagen.MyRecipeGenerator;
 import io.qzz.iie.datagen.ObsidianRecipeGen;
 import io.qzz.iie.datagen.WoolToThreadRecipeGen;
-import io.qzz.iie.datagen.HardSnowBallRecipeGenerator;
+import io.qzz.iie.datagen.IronChainArmorRecipeGenerator;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 
@@ -34,7 +34,7 @@ public class ItemsTweaksDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(DiamondEquipmentForgingGen::new);
 		pack.addProvider(WoolToThreadRecipeGen::new);
 		pack.addProvider(BreezeRodSmeltingGen::new);
-		pack.addProvider(HardSnowBallRecipeGenerator::new);
+		pack.addProvider(IronChainArmorRecipeGenerator::new);
 		// 保留原有的占位提供者
 		pack.addProvider(MyRecipeGenerator::new);
 	}
