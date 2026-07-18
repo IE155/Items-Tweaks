@@ -19,6 +19,7 @@ import io.qzz.iie.newitems.LeafLitterSword;
 import io.qzz.iie.newitems.LeafLitterAxe;
 import io.qzz.iie.newitems.HardSnowBall;
 import io.qzz.iie.newitems.LightTorch;
+import io.qzz.iie.newitems.GhastFireballItem;
 import io.qzz.iie.events.WaterObsidian;
 import io.qzz.iie.events.NoCdEat;
 import io.qzz.iie.events.DyeCobblestoneToObsidian;
@@ -29,7 +30,9 @@ import io.qzz.iie.events.FireballThrowEvent;
 import io.qzz.iie.events.FireChargeBlockPlaceEvent;
 import io.qzz.iie.events.RiptideAnywhere;
 import io.qzz.iie.events.SwordBlocking;
-import io.qzz.iie.datagen.HardSnowBallRecipeGenerator;
+import io.qzz.iie.events.EndPortalFrameEvent;
+import io.qzz.iie.events.TntThrowEvent;
+
 
 public class ItemsTweaks implements ModInitializer {
 	public static final String MOD_ID = "items-tweaks";
@@ -38,6 +41,8 @@ public class ItemsTweaks implements ModInitializer {
 			RegistryKeys.ITEM, Identifier.of(MOD_ID, "light_torch"));
 	public static final RegistryKey<Item> HARD_SNOW_BALL_KEY = RegistryKey.of(
 			RegistryKeys.ITEM, Identifier.of(MOD_ID, "hard_snow_ball"));
+	public static final RegistryKey<Item> GHAST_FIREBALL_KEY = RegistryKey.of(
+			RegistryKeys.ITEM, Identifier.of(MOD_ID, "ghast_fireball"));
 	public static final RegistryKey<Block> LIGHT_TORCH_BLOCK_KEY = RegistryKey.of(
 			RegistryKeys.BLOCK, Identifier.of(MOD_ID, "light_torch"));
 
@@ -50,6 +55,7 @@ public class ItemsTweaks implements ModInitializer {
 	public static Item LEAF_LITTER_AXE;
 	public static Item LIGHT_TORCH;
 	public static Item HARD_SNOW_BALL;
+	public static Item GHAST_FIREBALL;
 
 	@Override
 	public void onInitialize() {
@@ -69,6 +75,7 @@ public class ItemsTweaks implements ModInitializer {
 							entries.add(LEAF_LITTER_AXE);
 							entries.add(LIGHT_TORCH);
 							entries.add(HARD_SNOW_BALL);
+							entries.add(GHAST_FIREBALL);
 						})
 						.build()
 		);
@@ -84,6 +91,8 @@ public class ItemsTweaks implements ModInitializer {
 		FireChargeBlockPlaceEvent.registerEvents();
 		RiptideAnywhere.registerEvents();
 		SwordBlocking.registerEvents();
+		EndPortalFrameEvent.registerEvents();
+		TntThrowEvent.registerEvents();
 
 		// 注册数据生成器
 		// 注意：实际的数据生成器注册通常在 fabric.mod.json 中配置，而不是在这里直接调用
@@ -123,6 +132,12 @@ public class ItemsTweaks implements ModInitializer {
 				Registries.ITEM,
 				HardSnowBall.HARD_SNOW_BALL_KEY,
 				new HardSnowBall()
+		);
+
+		GHAST_FIREBALL = Registry.register(
+				Registries.ITEM,
+				GhastFireballItem.GHAST_FIREBALL_KEY,
+				new GhastFireballItem()
 		);
 	}
 }

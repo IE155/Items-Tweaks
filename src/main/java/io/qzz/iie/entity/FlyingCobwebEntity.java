@@ -60,8 +60,16 @@ public class FlyingCobwebEntity extends ThrownItemEntity {
         super.onBlockHit(blockHitResult);
         
         if (cobwebWorld instanceof ServerWorld) {
-            BlockPos pos = blockHitResult.getBlockPos().offset(blockHitResult.getSide());
-            placeCobweb(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+            BlockPos hitPos = blockHitResult.getBlockPos();
+            BlockState hitState = cobwebWorld.getBlockState(hitPos);
+
+            // 草丛、花、藤蔓等不完整方块本身就是命中位置，应该直接被蜘蛛网替换。
+            // 对完整方块则仍然放置在命中面的另一侧，保持原有行为。
+            BlockPos placePos = shouldPlaceCobwebOnBlock(hitState)
+                    ? hitPos
+                    : hitPos.offset(blockHitResult.getSide());
+
+            placeCobweb(placePos);
             discard();
         }
     }
@@ -71,10 +79,17 @@ public class FlyingCobwebEntity extends ThrownItemEntity {
      */
     private void placeCobweb(double x, double y, double z) {
         BlockPos pos = new BlockPos((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z));
-        
-        // 检查目标位置是否可以放置蜘蛛网
-        if (cobwebWorld.getBlockState(pos).isAir()) {
-            cobwebWorld.setBlockState(pos, net.minecraft.block.Blocks.COBWEB.getDefaultState());
+        placeCobweb(pos);
+    }
+
+    /**
+     * 在目标位置放置蜘蛛网。空气或可被蜘蛛网替换的不完整方块都允许放置。
+     */
+    private void placeCobweb(BlockPos pos) {
+        BlockState state = cobwebWorld.getBlockState(pos);
+
+        if (state.isAir() || shouldPlaceCobwebOnBlock(state)) {
+            cobwebWorld.setBlockState(pos, Blocks.COBWEB.getDefaultState());
         }
     }
     

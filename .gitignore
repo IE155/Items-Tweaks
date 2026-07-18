@@ -2,6 +2,7 @@
 
 .gradle/
 build/
+tmp/
 out/
 classes/
 

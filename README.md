@@ -1,13 +1,8 @@
 ![title](images/tite.png)
 
 [![Fabric](https://img.shields.io/badge/Fabric-supported-orange.svg)](https://fabricmc.net)
-![API](https://img.shields.io/badge/API-Fabric_API_1.21.11-lightgrey)
-[![MC](https://img.shields.io/badge/Minecraft-1.21.11-brightgreen.svg)](https://minecraft.wiki/w/Java_Edition_1.21.11)
-![Version](https://img.shields.io/badge/版本-1.0.5-brightgreen)
-![Java](https://img.shields.io/badge/Java-21-orange)
+[![MC](https://img.shields.io/badge/MC-1.21.11-brightgreen.svg)](https://minecraft.wiki/w/Java_Edition_1.21.11)
 ![Static Badge](https://img.shields.io/badge/build-passing-brightgreen)
-
-
 
 # Items Tweaks
 
