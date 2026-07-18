@@ -20,6 +20,7 @@ import io.qzz.iie.newitems.LeafLitterAxe;
 import io.qzz.iie.newitems.LightTorch;
 import io.qzz.iie.newitems.GhastFireballItem;
 import io.qzz.iie.newitems.PreciseHarvestingBookItem;
+import io.qzz.iie.newitems.TestSwordItem;
 import io.qzz.iie.events.WaterObsidian;
 import io.qzz.iie.events.NoCdEat;
 import io.qzz.iie.events.DyeCobblestoneToObsidian;
@@ -35,6 +36,8 @@ import io.qzz.iie.events.TntThrowEvent;
 import io.qzz.iie.events.ChainLeashWolfEvent;
 import io.qzz.iie.events.WolfLootCarrierEvent;
 import io.qzz.iie.events.PreciseHarvestingEvent;
+import io.qzz.iie.events.TestSwordEvent;
+import io.qzz.iie.command.ItemsTweaksCommand;
 
 
 public class ItemsTweaks implements ModInitializer {
@@ -62,6 +65,7 @@ public class ItemsTweaks implements ModInitializer {
 	public static Item GHAST_FIREBALL;
 	public static Item PRECISE_HARVESTING_2_BOOK;
 	public static Item PRECISE_HARVESTING_3_BOOK;
+	public static Item TEST_SWORD;
 
 	@Override
 	public void onInitialize() {
@@ -83,6 +87,7 @@ public class ItemsTweaks implements ModInitializer {
 							entries.add(GHAST_FIREBALL);
 							entries.add(PRECISE_HARVESTING_2_BOOK);
 							entries.add(PRECISE_HARVESTING_3_BOOK);
+							entries.add(TEST_SWORD);
 						})
 						.build()
 		);
@@ -103,6 +108,8 @@ public class ItemsTweaks implements ModInitializer {
 		ChainLeashWolfEvent.registerEvents();
 		WolfLootCarrierEvent.registerEvents();
 		PreciseHarvestingEvent.registerEvents();
+		TestSwordEvent.registerEvents();
+		ItemsTweaksCommand.register();
 
 		// 注册数据生成器
 		// 注意：实际的数据生成器注册通常在 fabric.mod.json 中配置，而不是在这里直接调用
@@ -154,6 +161,12 @@ public class ItemsTweaks implements ModInitializer {
 				Registries.ITEM,
 				PRECISE_HARVESTING_3_BOOK_KEY,
 				new PreciseHarvestingBookItem(PRECISE_HARVESTING_3_BOOK_KEY, 3)
+		);
+
+		TEST_SWORD = Registry.register(
+				Registries.ITEM,
+				TestSwordItem.TEST_SWORD_KEY,
+				new TestSwordItem()
 		);
 	}
 }

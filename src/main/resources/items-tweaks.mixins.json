@@ -15,6 +15,7 @@
     "ForgingScreenHandlerAccessor",
     "AnvilPreciseHarvestingMixin",
     "SpawnerNoExperienceMixin",
+    "TestSwordNoDropsMixin",
     "client.BlockPlaceParticlesMixin"
   ],
   "injectors": {
