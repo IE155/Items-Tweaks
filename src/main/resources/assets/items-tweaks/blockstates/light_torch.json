@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "items-tweaks:block/light_torch"
+    }
+  }
+}

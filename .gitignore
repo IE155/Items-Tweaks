@@ -17,6 +17,10 @@ classes/
 *.ipr
 *.iws
 
+# local Codex skills and settings
+
+.codex/
+
 # vscode
 
 .settings/
@@ -39,6 +43,5 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
-
-# generated data
+# Datagen outputs are generated locally by runDatagen and must not be committed.
 src/main/generated/

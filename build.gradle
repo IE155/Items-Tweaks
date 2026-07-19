@@ -102,6 +102,6 @@ publishing {
 }
 
 tasks.withType(ProcessResources).configureEach {
-	// 当资源冲突时，优先使用后发现的（通常是 generated 覆盖 resources，或者反之）
-	duplicatesStrategy = DuplicatesStrategy.INCLUDE
+	// 资源冲突必须在构建时暴露，避免发布包内出现不确定的重复数据。
+	duplicatesStrategy = DuplicatesStrategy.FAIL
 }

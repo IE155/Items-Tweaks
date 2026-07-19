@@ -2,12 +2,13 @@
   "required": true,
   "package": "io.qzz.iie.mixin.client",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "BlockPlaceParticlesMixin",
-    "FullBrightLightmapMixin",
-    "NoRenderParticleMixin",
-    "NoRenderTotemAnimationMixin",
-    "NoRenderFireOverlayMixin"
+  "client": [
+    "visual.BlockPlaceParticlesMixin",
+    "visual.FullBrightLightmapMixin",
+    "visual.NoRenderParticleMixin",
+    "visual.NoRenderTotemAnimationMixin",
+    "visual.NoRenderFireOverlayMixin",
+    "appearance.ClientSkinOverrideMixin"
   ],
   "injectors": {
     "defaultRequire": 1

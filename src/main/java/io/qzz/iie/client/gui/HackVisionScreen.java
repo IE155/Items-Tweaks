@@ -1,6 +1,6 @@
 package io.qzz.iie.client.gui;
 
-import io.qzz.iie.client.ClientConfig;
+import io.qzz.iie.client.config.ClientConfig;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;

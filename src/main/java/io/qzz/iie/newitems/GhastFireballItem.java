@@ -24,6 +24,7 @@ public class GhastFireballItem extends Item {
     private static final int EXPLOSION_POWER = 1;
     private static final float PROJECTILE_SPEED = 0.6F;
     private static final double JUMP_VELOCITY = 0.75D;
+    private static final int USE_COOLDOWN_TICKS = 6;
 
     public GhastFireballItem() {
         super(new Item.Settings().registryKey(GHAST_FIREBALL_KEY).maxCount(64));
@@ -32,6 +33,10 @@ public class GhastFireballItem extends Item {
     @Override
     public ActionResult use(World world, PlayerEntity player, Hand hand) {
         ItemStack stack = player.getStackInHand(hand);
+
+        if (player.getItemCooldownManager().isCoolingDown(stack)) {
+            return ActionResult.FAIL;
+        }
 
         if (!world.isClient()) {
             Vec3d direction = player.getRotationVec(1.0F).normalize();
@@ -53,6 +58,7 @@ public class GhastFireballItem extends Item {
             if (!player.isCreative()) {
                 stack.decrement(1);
             }
+            player.getItemCooldownManager().set(stack, USE_COOLDOWN_TICKS);
         }
 
         return ActionResult.SUCCESS;

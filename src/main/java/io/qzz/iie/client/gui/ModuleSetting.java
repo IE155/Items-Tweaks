@@ -1,6 +1,6 @@
 package io.qzz.iie.client.gui;
 
-import io.qzz.iie.client.ClientVisualFeatures;
+import io.qzz.iie.client.config.ClientVisualFeatures;
 
 enum ModuleSetting {
     TOTEM_ANIMATION("Totem Animation") {

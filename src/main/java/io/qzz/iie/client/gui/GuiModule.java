@@ -1,7 +1,7 @@
 package io.qzz.iie.client.gui;
 
-import io.qzz.iie.client.ClientVisualFeatures;
-import io.qzz.iie.client.FireballLandingRenderer;
+import io.qzz.iie.client.config.ClientVisualFeatures;
+import io.qzz.iie.client.render.FireballLandingRenderer;
 
 enum GuiModule {
     BLAZE_FIREBALL("Blaze Fireball Preview") {

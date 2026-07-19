@@ -1,10 +1,12 @@
 package io.qzz.iie;
 
-import io.qzz.iie.client.ClientConfig;
-import io.qzz.iie.client.FireballLandingRenderer;
-import io.qzz.iie.client.TntThrowClient;
+import io.qzz.iie.client.appearance.ClientSkinOverride;
+import io.qzz.iie.client.config.ClientConfig;
+import io.qzz.iie.client.input.TntThrowClient;
+import io.qzz.iie.client.render.FireballLandingRenderer;
 import io.qzz.iie.client.gui.HackVisionScreen;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.option.KeyBinding;
@@ -19,6 +21,8 @@ public class ItemsTweaksClient implements ClientModInitializer {
     public void onInitializeClient() {
         FireballLandingRenderer.register();
         TntThrowClient.register();
+        ClientSkinOverride.register();
+        ClientLifecycleEvents.CLIENT_STARTED.register(client -> ClientSkinOverride.loadLocalSkin());
         ClientConfig.load();
 
         openHackVisionKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(

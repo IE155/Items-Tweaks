@@ -18,25 +18,26 @@ import io.qzz.iie.newitems.LeafLitterPickaxe;
 import io.qzz.iie.newitems.LeafLitterSword;
 import io.qzz.iie.newitems.LeafLitterAxe;
 import io.qzz.iie.newitems.LightTorch;
+import io.qzz.iie.newitems.LightTorchBlock;
 import io.qzz.iie.newitems.GhastFireballItem;
 import io.qzz.iie.newitems.PreciseHarvestingBookItem;
 import io.qzz.iie.newitems.TestSwordItem;
-import io.qzz.iie.events.WaterObsidian;
-import io.qzz.iie.events.NoCdEat;
-import io.qzz.iie.events.DyeCobblestoneToObsidian;
-import io.qzz.iie.events.LeafLitterFire;
-import io.qzz.iie.events.BerryBushBootProtection;
-import io.qzz.iie.events.WebThrowEvent;
-import io.qzz.iie.events.FireballThrowEvent;
-import io.qzz.iie.events.FireChargeBlockPlaceEvent;
-import io.qzz.iie.events.RiptideAnywhere;
-import io.qzz.iie.events.SwordBlocking;
-import io.qzz.iie.events.EndPortalFrameEvent;
-import io.qzz.iie.events.TntThrowEvent;
-import io.qzz.iie.events.ChainLeashWolfEvent;
-import io.qzz.iie.events.WolfLootCarrierEvent;
-import io.qzz.iie.events.PreciseHarvestingEvent;
-import io.qzz.iie.events.TestSwordEvent;
+import io.qzz.iie.events.block.BerryBushBootProtection;
+import io.qzz.iie.events.block.DyeCobblestoneToObsidian;
+import io.qzz.iie.events.block.LeafLitterFire;
+import io.qzz.iie.events.block.WaterObsidian;
+import io.qzz.iie.events.combat.FireChargeBlockPlaceEvent;
+import io.qzz.iie.events.combat.FireballThrowEvent;
+import io.qzz.iie.events.combat.RiptideAnywhere;
+import io.qzz.iie.events.combat.SwordBlocking;
+import io.qzz.iie.events.entity.ChainLeashWolfEvent;
+import io.qzz.iie.events.entity.WolfLootCarrierEvent;
+import io.qzz.iie.events.explosive.TntThrowEvent;
+import io.qzz.iie.events.item.NoCdEat;
+import io.qzz.iie.events.item.WebThrowEvent;
+import io.qzz.iie.events.loot.PreciseHarvestingEvent;
+import io.qzz.iie.events.portal.EndPortalFrameEvent;
+import io.qzz.iie.events.test.TestSwordEvent;
 import io.qzz.iie.command.ItemsTweaksCommand;
 
 
@@ -66,6 +67,7 @@ public class ItemsTweaks implements ModInitializer {
 	public static Item PRECISE_HARVESTING_2_BOOK;
 	public static Item PRECISE_HARVESTING_3_BOOK;
 	public static Item TEST_SWORD;
+	public static Block LIGHT_TORCH_BLOCK;
 
 	@Override
 	public void onInitialize() {
@@ -121,6 +123,12 @@ public class ItemsTweaks implements ModInitializer {
 	 * 注册所有自定义物品
 	 */
 	private void registerItems() {
+		LIGHT_TORCH_BLOCK = Registry.register(
+				Registries.BLOCK,
+				LIGHT_TORCH_BLOCK_KEY,
+				new LightTorchBlock()
+		);
+
 		LEAF_LITTER_PICKAXE = Registry.register(
 				Registries.ITEM,
 				LeafLitterPickaxe.LEAF_LITTER_PICKAXE_KEY,
@@ -142,7 +150,7 @@ public class ItemsTweaks implements ModInitializer {
 		LIGHT_TORCH = Registry.register(
 				Registries.ITEM,
 				LightTorch.LIGHT_TORCH_KEY,
-				new LightTorch()
+				new LightTorch(LIGHT_TORCH_BLOCK)
 		);
 
 		GHAST_FIREBALL = Registry.register(

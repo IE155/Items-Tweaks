@@ -1,18 +1,18 @@
 package io.qzz.iie;
 
-import io.qzz.iie.datagen.BreezeRodSmeltingGen;
-import io.qzz.iie.datagen.DiamondEquipmentForgingGen;
-import io.qzz.iie.datagen.DiamondRecipeGen;
-import io.qzz.iie.datagen.EnderEyeRecipeGenerator;
-import io.qzz.iie.datagen.LeafLitterAxeRecipeGenerator;
-import io.qzz.iie.datagen.LeafLitterFlowerRecipeGenerator;
-import io.qzz.iie.datagen.LeafLitterPickaxeRecipeGenerator;
-import io.qzz.iie.datagen.LeafLitterSwordRecipeGenerator;
-import io.qzz.iie.datagen.LeafLitterToPlanksRecipeGenerator;
-import io.qzz.iie.datagen.MyRecipeGenerator;
-import io.qzz.iie.datagen.ObsidianRecipeGen;
-import io.qzz.iie.datagen.WoolToThreadRecipeGen;
-import io.qzz.iie.datagen.IronChainArmorRecipeGenerator;
+import io.qzz.iie.datagen.cooking.BreezeRodSmeltingGen;
+import io.qzz.iie.datagen.crafting.DiamondRecipeGen;
+import io.qzz.iie.datagen.crafting.EnderEyeRecipeGenerator;
+import io.qzz.iie.datagen.crafting.IronChainArmorRecipeGenerator;
+import io.qzz.iie.datagen.crafting.LeafLitterAxeRecipeGenerator;
+import io.qzz.iie.datagen.crafting.LeafLitterFlowerRecipeGenerator;
+import io.qzz.iie.datagen.crafting.LeafLitterPickaxeRecipeGenerator;
+import io.qzz.iie.datagen.crafting.LeafLitterSwordRecipeGenerator;
+import io.qzz.iie.datagen.crafting.LeafLitterToPlanksRecipeGenerator;
+import io.qzz.iie.datagen.crafting.MyRecipeGenerator;
+import io.qzz.iie.datagen.crafting.ObsidianRecipeGen;
+import io.qzz.iie.datagen.crafting.WoolToThreadRecipeGen;
+import io.qzz.iie.datagen.smithing.DiamondEquipmentForgingGen;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 
