@@ -27,6 +27,8 @@ Right-click while holding a cobweb to throw it as a projectile. It places a cobw
 - Consumption: Uses 1 cobweb per throw in Survival mode
 - Replaceable blocks: Grass, flowers, vines, moss carpets, snow, bamboo, and other pass-through or incomplete blocks
 
+<img src="images/1.gif" alt="Cobweb throwing demonstration" width="720" height="405">
+
 ### 2. End Portal Frame Eye Removal
 
 Sneak-right-click an End Portal Frame that contains an Eye of Ender to remove the eye.
@@ -34,6 +36,8 @@ Sneak-right-click an End Portal Frame that contains an Eye of Ender to remove th
 - Frame change: An End Portal Frame with an eye becomes an empty End Portal Frame
 - Drop: Drops 1 Eye of Ender at the frame position
 - Portal shutdown: Removes every End Portal block in the 5x5x5 area centered on that frame
+
+<img src="images/2.gif" alt="End Portal Frame eye removal demonstration" width="720" height="405">
 
 ### 3. Fireball Trajectory and Landing Preview
 
@@ -53,6 +57,8 @@ Press Right Shift to open the Hack Vision menu. It uses a multi-column layout wi
 - Controls: Left-click to toggle a module, right-click a module to open its settings, or hold right-click and drag to move the menu
 - Scaling and persistence: The menu scales with the window, and all options and the menu position are saved automatically to the client configuration
 
+<img src="images/11.png" alt="Hack Vision menu" width="720" height="405">
+
 ### 5. Ghast Fireball Item
 
 Adds a stackable Ghast Fireball item that fires a vanilla ghast fireball when right-clicked.
@@ -61,6 +67,8 @@ Adds a stackable Ghast Fireball item that fires a vanilla ghast fireball when ri
 - Launch effect: Fires a ghast fireball and plays the ghast shooting sound
 - High-jump effect: Using it while standing on the ground gives one high jump and cannot be chained into flight in midair
 - Consumption: Uses 1 Ghast Fireball per use in Survival mode
+
+<img src="images/3.gif" alt="Ghast Fireball demonstration" width="720" height="405">
 
 ### 6. TNT Throwing
 
@@ -101,6 +109,8 @@ Adds the Precise Harvesting II and Precise Harvesting III enchanted books, using
 - Applicable tools: Precise Harvesting II and III can be applied to swords and pickaxes in an anvil
 - Sword effect: Killing creatures with a sword enchanted with Precise Harvesting I, II, or III has a 10%, 20%, or 30% chance respectively to drop that creature's spawn egg
 - Pickaxe effect: Mining a spawner with a Precise Harvesting II or III pickaxe always drops the spawner and its configured creature's spawn egg, without dropping experience
+
+<img src="images/4.gif" alt="Precise Harvesting demonstration" width="720" height="405">
 
 ### 11. Leaf Litter Auto-Ignition
 

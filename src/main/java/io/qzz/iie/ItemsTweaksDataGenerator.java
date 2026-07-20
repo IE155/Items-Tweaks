@@ -3,6 +3,7 @@ package io.qzz.iie;
 import io.qzz.iie.datagen.cooking.BreezeRodSmeltingGen;
 import io.qzz.iie.datagen.crafting.DiamondRecipeGen;
 import io.qzz.iie.datagen.crafting.EnderEyeRecipeGenerator;
+import io.qzz.iie.datagen.crafting.EnderEyeFishingRodRecipeGenerator;
 import io.qzz.iie.datagen.crafting.IronChainArmorRecipeGenerator;
 import io.qzz.iie.datagen.crafting.LeafLitterAxeRecipeGenerator;
 import io.qzz.iie.datagen.crafting.LeafLitterFlowerRecipeGenerator;
@@ -10,6 +11,7 @@ import io.qzz.iie.datagen.crafting.LeafLitterPickaxeRecipeGenerator;
 import io.qzz.iie.datagen.crafting.LeafLitterSwordRecipeGenerator;
 import io.qzz.iie.datagen.crafting.LeafLitterToPlanksRecipeGenerator;
 import io.qzz.iie.datagen.crafting.MyRecipeGenerator;
+import io.qzz.iie.datagen.crafting.NaRecipeGenerator;
 import io.qzz.iie.datagen.crafting.ObsidianRecipeGen;
 import io.qzz.iie.datagen.crafting.WoolToThreadRecipeGen;
 import io.qzz.iie.datagen.smithing.DiamondEquipmentForgingGen;
@@ -24,6 +26,7 @@ public class ItemsTweaksDataGenerator implements DataGeneratorEntrypoint {
 
 		// 注册所有独立的配方生成器
 		pack.addProvider(EnderEyeRecipeGenerator::new);
+		pack.addProvider(EnderEyeFishingRodRecipeGenerator::new);
 		pack.addProvider(LeafLitterPickaxeRecipeGenerator::new);
 		pack.addProvider(LeafLitterSwordRecipeGenerator::new);
 		pack.addProvider(LeafLitterAxeRecipeGenerator::new);
@@ -35,6 +38,7 @@ public class ItemsTweaksDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(WoolToThreadRecipeGen::new);
 		pack.addProvider(BreezeRodSmeltingGen::new);
 		pack.addProvider(IronChainArmorRecipeGenerator::new);
+		pack.addProvider(NaRecipeGenerator::new);
 		// 保留原有的占位提供者
 		pack.addProvider(MyRecipeGenerator::new);
 	}

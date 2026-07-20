@@ -3,6 +3,7 @@ package io.qzz.iie;
 import io.qzz.iie.client.appearance.ClientSkinOverride;
 import io.qzz.iie.client.config.ClientConfig;
 import io.qzz.iie.client.input.TntThrowClient;
+import io.qzz.iie.client.input.EnderEyeTetherClient;
 import io.qzz.iie.client.render.FireballLandingRenderer;
 import io.qzz.iie.client.gui.HackVisionScreen;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -21,6 +22,7 @@ public class ItemsTweaksClient implements ClientModInitializer {
     public void onInitializeClient() {
         FireballLandingRenderer.register();
         TntThrowClient.register();
+        EnderEyeTetherClient.register();
         ClientSkinOverride.register();
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> ClientSkinOverride.loadLocalSkin());
         ClientConfig.load();

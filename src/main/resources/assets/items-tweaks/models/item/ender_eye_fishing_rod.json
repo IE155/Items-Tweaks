@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld_rod",
+  "textures": {
+    "layer0": "items-tweaks:item/ender_eye_fishing_rod"
+  }
+}

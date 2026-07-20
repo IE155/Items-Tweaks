@@ -22,6 +22,9 @@ import io.qzz.iie.newitems.LightTorchBlock;
 import io.qzz.iie.newitems.GhastFireballItem;
 import io.qzz.iie.newitems.PreciseHarvestingBookItem;
 import io.qzz.iie.newitems.TestSwordItem;
+import io.qzz.iie.newitems.NaGrainItem;
+import io.qzz.iie.newitems.NaSwordItem;
+import io.qzz.iie.newitems.EnderEyeFishingRodItem;
 import io.qzz.iie.events.block.BerryBushBootProtection;
 import io.qzz.iie.events.block.DyeCobblestoneToObsidian;
 import io.qzz.iie.events.block.LeafLitterFire;
@@ -30,10 +33,13 @@ import io.qzz.iie.events.combat.FireChargeBlockPlaceEvent;
 import io.qzz.iie.events.combat.FireballThrowEvent;
 import io.qzz.iie.events.combat.RiptideAnywhere;
 import io.qzz.iie.events.combat.SwordBlocking;
+import io.qzz.iie.events.combat.NaSwordHitEvent;
 import io.qzz.iie.events.entity.ChainLeashWolfEvent;
 import io.qzz.iie.events.entity.WolfLootCarrierEvent;
 import io.qzz.iie.events.explosive.TntThrowEvent;
 import io.qzz.iie.events.item.NoCdEat;
+import io.qzz.iie.events.item.EnderEyeFishingRodTetherEvent;
+import io.qzz.iie.events.item.SodiumItemExplosionEvent;
 import io.qzz.iie.events.item.WebThrowEvent;
 import io.qzz.iie.events.loot.PreciseHarvestingEvent;
 import io.qzz.iie.events.portal.EndPortalFrameEvent;
@@ -67,6 +73,9 @@ public class ItemsTweaks implements ModInitializer {
 	public static Item PRECISE_HARVESTING_2_BOOK;
 	public static Item PRECISE_HARVESTING_3_BOOK;
 	public static Item TEST_SWORD;
+	public static Item NA_GRAIN;
+	public static Item NA_SWORD;
+	public static Item ENDER_EYE_FISHING_ROD;
 	public static Block LIGHT_TORCH_BLOCK;
 
 	@Override
@@ -90,6 +99,9 @@ public class ItemsTweaks implements ModInitializer {
 							entries.add(PRECISE_HARVESTING_2_BOOK);
 							entries.add(PRECISE_HARVESTING_3_BOOK);
 							entries.add(TEST_SWORD);
+							entries.add(NA_GRAIN);
+							entries.add(NA_SWORD);
+							entries.add(ENDER_EYE_FISHING_ROD);
 						})
 						.build()
 		);
@@ -97,6 +109,8 @@ public class ItemsTweaks implements ModInitializer {
 		// 注册事件
 		WaterObsidian.registerEvents();
 		NoCdEat.registerEvents();
+		SodiumItemExplosionEvent.registerEvents();
+		EnderEyeFishingRodTetherEvent.registerEvents();
 		DyeCobblestoneToObsidian.registerEvents();
 		LeafLitterFire.registerEvents();
 		BerryBushBootProtection.registerEvents();
@@ -105,6 +119,7 @@ public class ItemsTweaks implements ModInitializer {
 		FireChargeBlockPlaceEvent.registerEvents();
 		RiptideAnywhere.registerEvents();
 		SwordBlocking.registerEvents();
+		NaSwordHitEvent.registerEvents();
 		EndPortalFrameEvent.registerEvents();
 		TntThrowEvent.registerEvents();
 		ChainLeashWolfEvent.registerEvents();
@@ -175,6 +190,24 @@ public class ItemsTweaks implements ModInitializer {
 				Registries.ITEM,
 				TestSwordItem.TEST_SWORD_KEY,
 				new TestSwordItem()
+		);
+
+		NA_GRAIN = Registry.register(
+				Registries.ITEM,
+				NaGrainItem.NA_GRAIN_KEY,
+				new NaGrainItem()
+		);
+
+		NA_SWORD = Registry.register(
+				Registries.ITEM,
+				NaSwordItem.NA_SWORD_KEY,
+				new NaSwordItem()
+		);
+
+		ENDER_EYE_FISHING_ROD = Registry.register(
+				Registries.ITEM,
+				EnderEyeFishingRodItem.ENDER_EYE_FISHING_ROD_KEY,
+				new EnderEyeFishingRodItem()
 		);
 	}
 }
