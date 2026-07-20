@@ -163,15 +163,25 @@ Tridents enchanted with Riptide can be used in any environment, without water or
 - Compatibility: Fully compatible with vanilla Riptide mechanics
 - Requirement: The trident must have the Riptide enchantment
 
-### 18. Custom Items
+### 18. Sodium Grain and Na Sword
+
+- **Sodium Grain**: Shapelessly crafted from a Honey Bottle and Prismarine Crystals; stacks up to 64
+- **Na Sword**: Crafted from 2 Sodium Grains and 1 Stick; deals 8 attack damage and has 80 durability
+- **Dropped-item water reaction**: A dropped Sodium Grain or Na Sword explodes with End Crystal power after remaining in water or rain for 1.3 seconds; leaving the water resets the countdown
+- **Attacking wet targets**: Hitting a target that is touching water or rain immediately causes a reaction explosion and knockback without destroying blocks or dealing explosion damage to other players
+- **Wet wielder**: If the wielder is touching water or rain when attacking, the reaction also damages and strongly knocks back the wielder
+- **Oxidation damage**: In clear Overworld weather while out of water, the Na Sword loses 1 durability every 40 seconds
+
+### 19. Custom Items
 
 - **Leaf Litter Pickaxe**: Crafted from leaf litter and used to efficiently collect leaf litter
 - **Leaf Litter Sword**: A leaf-litter combat weapon with 10 durability
 - **Bright Torch**: An enhanced lighting tool (not implemented yet)
 - **Ghast Fireball**: A stackable item that fires a ghast fireball on right-click
+- **Sodium Grain / Na Sword**: A crafting material and weapon with water-reaction mechanics
 - **Precise Harvesting II / III**: Mod enchanted books available in the creative inventory
 
-### 19. Crafting Recipes
+### 20. Crafting Recipes
 
 - **Eye of Ender Recipe**:
   - Recipe: 1 Ender Pearl + 1 Blaze Rod

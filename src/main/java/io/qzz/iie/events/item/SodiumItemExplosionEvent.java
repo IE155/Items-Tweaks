@@ -10,16 +10,17 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 
 /** Causes dropped sodium items to react with rain or water like an end crystal. */
 public final class SodiumItemExplosionEvent {
     private static final float END_CRYSTAL_EXPLOSION_POWER = 6.0F;
-    private static final Map<ServerWorld, Set<UUID>> TRACKED_SODIUM_ITEMS = new WeakHashMap<>();
+    private static final long WATER_REACTION_DELAY_TICKS = 26L;
+    private static final long NOT_EXPOSED = -1L;
+    private static final Map<ServerWorld, Map<UUID, Long>> TRACKED_SODIUM_ITEMS = new WeakHashMap<>();
 
     private SodiumItemExplosionEvent() {
     }
@@ -31,24 +32,37 @@ public final class SodiumItemExplosionEvent {
 
     private static void trackSodiumItem(Entity entity, ServerWorld world) {
         if (entity instanceof ItemEntity itemEntity && isSodiumItem(itemEntity)) {
-            TRACKED_SODIUM_ITEMS.computeIfAbsent(world, ignored -> new HashSet<>()).add(itemEntity.getUuid());
+            TRACKED_SODIUM_ITEMS.computeIfAbsent(world, ignored -> new HashMap<>())
+                    .put(itemEntity.getUuid(), NOT_EXPOSED);
         }
     }
 
     private static void reactToWaterAndRain(ServerWorld world) {
-        Set<UUID> trackedItems = TRACKED_SODIUM_ITEMS.get(world);
+        Map<UUID, Long> trackedItems = TRACKED_SODIUM_ITEMS.get(world);
         if (trackedItems == null || trackedItems.isEmpty()) {
             return;
         }
 
-        for (var iterator = trackedItems.iterator(); iterator.hasNext(); ) {
-            Entity entity = world.getEntity(iterator.next());
+        long currentTick = world.getTime();
+        for (var iterator = trackedItems.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<UUID, Long> trackedItem = iterator.next();
+            Entity entity = world.getEntity(trackedItem.getKey());
             if (!(entity instanceof ItemEntity itemEntity) || itemEntity.isRemoved() || !isSodiumItem(itemEntity)) {
                 iterator.remove();
                 continue;
             }
 
             if (!itemEntity.isTouchingWaterOrRain()) {
+                trackedItem.setValue(NOT_EXPOSED);
+                continue;
+            }
+
+            if (trackedItem.getValue() == NOT_EXPOSED) {
+                trackedItem.setValue(currentTick);
+                continue;
+            }
+
+            if (currentTick - trackedItem.getValue() < WATER_REACTION_DELAY_TICKS) {
                 continue;
             }
 
@@ -67,6 +81,10 @@ public final class SodiumItemExplosionEvent {
                     World.ExplosionSourceType.BLOCK
             );
             iterator.remove();
+        }
+
+        if (trackedItems.isEmpty()) {
+            TRACKED_SODIUM_ITEMS.remove(world);
         }
     }
 
