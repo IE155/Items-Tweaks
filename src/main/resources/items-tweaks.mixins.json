@@ -7,7 +7,6 @@
     "inventory.TotemStackMixin",
     "inventory.BucketStackMixin",
     "inventory.ThrowableItemStackMixin",
-    "block.LogGravityMixin",
     "combat.TridentRiptideMixin",
     "combat.SwordBlockingMixin",
     "accessor.ScreenHandlerInvoker",

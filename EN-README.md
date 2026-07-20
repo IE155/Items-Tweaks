@@ -15,6 +15,8 @@
 
 Items Tweaks is a Minecraft Fabric mod that adds many item adjustments and gameplay mechanics. It enhances the vanilla experience through new item interactions, custom tools, and automation features.
 
+Logs retain their vanilla block behavior and are not affected by any additional gravity mechanic.
+
 ---
 
 ## Features
