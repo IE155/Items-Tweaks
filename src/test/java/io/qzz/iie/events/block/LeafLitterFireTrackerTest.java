@@ -1,18 +1,21 @@
 package io.qzz.iie.events.block;
 
+import org.junit.jupiter.api.Test;
+
 import java.util.Map;
 import java.util.UUID;
 
-/** Lightweight regression test runnable without a Minecraft test harness. */
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** Lightweight regression tests that do not require a Minecraft test harness. */
 public final class LeafLitterFireTrackerTest {
     private static final UUID FIRST_ENTITY = UUID.fromString("00000000-0000-0000-0000-000000000001");
     private static final UUID SECOND_ENTITY = UUID.fromString("00000000-0000-0000-0000-000000000002");
     private static final long PILE_POSITION = 123L;
 
-    private LeafLitterFireTrackerTest() {
-    }
-
-    public static void main(String[] args) {
+    @Test
+    void triggersOnceForAnUnchangedPile() {
         LeafLitterFireTracker tracker = new LeafLitterFireTracker(128);
         tracker.track(FIRST_ENTITY);
         tracker.track(SECOND_ENTITY);
@@ -33,6 +36,18 @@ public final class LeafLitterFireTrackerTest {
                 ).get(entityId)),
                 "an unchanged pile must not retrigger"
         );
+    }
+
+    @Test
+    void reArmsAfterThePileFallsBelowTheThreshold() {
+        LeafLitterFireTracker tracker = new LeafLitterFireTracker(128);
+        tracker.track(FIRST_ENTITY);
+        tracker.track(SECOND_ENTITY);
+
+        tracker.findNewlyTriggeredPositions(entityId -> Map.of(
+                FIRST_ENTITY, new LeafLitterFireTracker.Snapshot(PILE_POSITION, 64),
+                SECOND_ENTITY, new LeafLitterFireTracker.Snapshot(PILE_POSITION, 64)
+        ).get(entityId));
         assertEquals(
                 java.util.Set.of(),
                 tracker.findNewlyTriggeredPositions(entityId -> Map.of(
@@ -47,19 +62,13 @@ public final class LeafLitterFireTrackerTest {
                 ).get(entityId)),
                 "a pile should trigger again after falling below the threshold"
         );
+    }
+
+    @Test
+    void removesStaleTrackedEntities() {
+        LeafLitterFireTracker tracker = new LeafLitterFireTracker(128);
+        tracker.track(FIRST_ENTITY);
         tracker.findNewlyTriggeredPositions(entityId -> null);
         assertTrue(tracker.isEmpty(), "removed entities should clear all tracked state");
-    }
-
-    private static void assertEquals(Object expected, Object actual, String message) {
-        if (!expected.equals(actual)) {
-            throw new AssertionError(message + ": expected=" + expected + ", actual=" + actual);
-        }
-    }
-
-    private static void assertTrue(boolean value, String message) {
-        if (!value) {
-            throw new AssertionError(message);
-        }
     }
 }
