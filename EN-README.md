@@ -21,7 +21,8 @@ Logs retain their vanilla block behavior and are not affected by any additional 
 
 ## Support
 
-If you like this module, please consider providing your valuable suggestions or descriptions of new features. 99% of new features will be adopted!!
+> [!IMPORTANT]
+> If you like this module, please consider providing your valuable suggestions or descriptions of new features. 99% of new features will be adopted!!
 
 ---
 
