@@ -271,4 +271,4 @@ Contributions are welcome! Feel free to submit issues and pull requests.
 
 ## Support
 
-If you like this mod, please consider giving it a star on GitHub!
+If you like this module, please consider providing your valuable suggestions or descriptions of new features. 99% of new features will be adopted!!
